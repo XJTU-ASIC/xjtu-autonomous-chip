@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xjtu-asic.github.io/xjtu-autonomous-chip/sitemap.xml
