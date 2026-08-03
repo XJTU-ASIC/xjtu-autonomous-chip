@@ -603,6 +603,151 @@ a {
   font-size: 9px;
 }
 
+.news-section {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 14% 18%, rgba(255, 92, 69, 0.07), transparent 27%),
+    radial-gradient(circle at 88% 82%, rgba(37, 244, 177, 0.07), transparent 30%),
+    #060b0d;
+  border-top: 1px solid rgba(37, 244, 177, 0.1);
+  border-bottom: 1px solid rgba(37, 244, 177, 0.1);
+}
+
+.news-heading {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 88px;
+  align-items: end;
+  margin-bottom: 70px;
+}
+
+.news-intro {
+  max-width: 560px;
+  margin: 0 0 5px;
+  color: #94a7a0;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.news-card {
+  position: relative;
+  display: flex;
+  min-height: 430px;
+  padding: 30px;
+  overflow: hidden;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: linear-gradient(145deg, rgba(17, 29, 29, 0.96), rgba(7, 13, 15, 0.92));
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.news-card::after {
+  position: absolute;
+  right: -88px;
+  bottom: -88px;
+  width: 230px;
+  height: 230px;
+  border: 1px solid rgba(37, 244, 177, 0.1);
+  border-radius: 50%;
+  content: "";
+  box-shadow: 0 0 0 44px rgba(37, 244, 177, 0.018);
+  pointer-events: none;
+}
+
+.news-card:hover {
+  border-color: rgba(37, 244, 177, 0.5);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.24);
+  transform: translateY(-4px);
+}
+
+.news-card-topline {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #6f827b;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.news-card-topline span {
+  color: var(--alert);
+}
+
+.news-category {
+  position: relative;
+  z-index: 1;
+  margin: 64px 0 16px;
+  color: var(--signal);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+}
+
+.news-card h3 {
+  position: relative;
+  z-index: 1;
+  max-width: 570px;
+  margin: 0;
+  color: #edf4f1;
+  font-size: clamp(23px, 2.15vw, 32px);
+  font-weight: 680;
+  letter-spacing: -0.03em;
+  line-height: 1.42;
+}
+
+.news-summary {
+  position: relative;
+  z-index: 1;
+  max-width: 590px;
+  margin: 22px 0 32px;
+  color: #8fa19b;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.news-card-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: #71847d;
+  font-size: 11px;
+}
+
+.news-card-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--signal-bright);
+  font-weight: 620;
+}
+
+.news-card-footer i {
+  font-size: 16px;
+  font-style: normal;
+  transition: transform 160ms ease;
+}
+
+.news-card-footer a:hover i,
+.news-card-footer a:focus-visible i {
+  transform: translate(2px, -2px);
+}
+
 .publications-section {
   background:
     radial-gradient(circle at 82% 8%, rgba(37, 244, 177, 0.075), transparent 26%),
@@ -936,6 +1081,10 @@ a {
   line-height: 1.85;
 }
 
+.application-note a {
+  color: var(--signal-bright);
+}
+
 .site-footer {
   padding: 62px 0 26px;
   background: #05090a;
@@ -1037,6 +1186,7 @@ a {
   .hero-copy { width: 70vw; }
   .hero-media { background-position: 58% center; }
   .section-heading-split { gap: 46px; }
+  .news-heading { gap: 46px; }
   .research-card { padding: 24px; }
   .system-strip { grid-template-columns: 1fr; }
   .recruitment-grid { gap: 56px; }
@@ -1067,6 +1217,11 @@ a {
   .hero-orbit { display: none; }
   .section { padding: 88px 0; }
   .section-heading-split { grid-template-columns: 1fr; gap: 34px; }
+  .news-heading { grid-template-columns: 1fr; gap: 28px; margin-bottom: 46px; }
+  .news-grid { grid-template-columns: 1fr; }
+  .news-card { min-height: 390px; padding: 24px; }
+  .news-category { margin-top: 46px; }
+  .news-card-footer { align-items: flex-start; flex-direction: column; gap: 12px; }
   .heading-note { font-size: 15px; }
   .research-grid { grid-template-columns: 1fr; margin-top: 54px; }
   .research-card { min-height: 300px; }
