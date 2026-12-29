@@ -19,6 +19,9 @@ GitHub Pages 使用 `docs/` 目录内的纯静态版本；站点无需后端或�
 - `docs/index.html`：全部文字内容，论文和新闻各是一个列表，新增时复制一条并改内容即可。
 - `docs/styles.css`：样式，颜色集中在文件开头。
 - `docs/field.js`：首屏动态背景。双臂移动机器人在未知平面图中扫描建图、规划路线并搬运料箱，仅为示意仿真；页面提供暂停按钮，系统开启“减少动态效果”时显示静态画面。
+- `docs/scenes.js`：“研究方向”里的三幅示意动画，只在滚动到可见时运行，并跟随首屏的暂停按钮。
+- `docs/robot.js`：机器人的画法，首屏背景和三幅示意动画共用。
+- `docs/people/`：“加入我们”里两位老师的照片（320×400）。
 - `docs/visits.js`：页脚的访问量与访客数，由第三方服务 [Vercount](https://github.com/EvanNotFound/vercount) 累计，只在正式网址上计数。
 - `docs/cover.png`：分享链接时显示的封面图。
 

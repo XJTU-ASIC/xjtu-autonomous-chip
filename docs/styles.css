@@ -132,7 +132,6 @@ nav a {
 }
 
 nav a:hover,
-.topic a:hover,
 .papers a:hover,
 .news a:hover {
   color: var(--path);
@@ -287,45 +286,89 @@ h1 {
 }
 
 h2 {
+  align-self: start;
   font-size: 28px;
   font-weight: 700;
   line-height: 1.35;
 }
 
-.topic {
+/* 长列表滚动时，左侧标题停在视野内 */
+@media (min-width: 1081px) {
+  h2 {
+    position: sticky;
+    top: calc(var(--header) + 32px);
+  }
+}
+
+.topics {
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
-  gap: 8px 40px;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px 32px;
+  margin-top: 24px;
+}
+
+.topic {
   scroll-margin-top: calc(var(--header) + 24px);
 }
 
-.topic + .topic {
-  margin-top: 52px;
+.topic canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 27 / 17;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--free);
 }
 
 .topic h3 {
-  font-size: 32px;
+  margin-top: 24px;
+  font-size: 26px;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
-.work {
-  margin-top: 10px;
+.topic p {
+  margin-top: 8px;
+}
+
+.topic .work {
+  margin-top: 14px;
   color: var(--ink-2);
   font-size: 15px;
+  line-height: 1.65;
 }
 
 .work a {
-  margin-right: 12px;
+  margin-right: 10px;
   border-bottom: 1px solid var(--path);
   color: var(--path);
   font-weight: 600;
 }
 
-.aside {
-  grid-column: 2;
-  margin-top: 28px;
-  color: var(--ink-2);
+.work a:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* 产线验证：整页唯一的深色段 */
+
+.band {
+  background: var(--ink);
+  color: var(--free);
+}
+
+.band .figures dt,
+.band .source {
+  color: #a9b8c3;
+}
+
+.band .figures dd {
+  font-size: clamp(40px, 4.6vw, 60px);
+}
+
+.band .source a:hover {
+  color: #fff;
 }
 
 .statement {
@@ -371,6 +414,70 @@ h2 {
 
 .source a:hover {
   color: var(--path);
+}
+
+/* 加入我们 */
+
+.people {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 48px;
+}
+
+.person {
+  display: grid;
+  grid-template-columns: 152px minmax(0, 1fr);
+  gap: 24px;
+  align-items: end;
+}
+
+.person img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.person h3 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.person p {
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.person .role {
+  margin-bottom: 8px;
+  color: var(--ink-2);
+}
+
+.person .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin-top: 10px;
+}
+
+.person .links a {
+  border-bottom: 1px solid currentColor;
+  color: var(--path);
+}
+
+.person .links a:hover {
+  color: var(--ink);
+}
+
+#join .actions {
+  margin-top: 48px;
+}
+
+#join .actions span {
+  color: var(--ink-2);
+  font-size: 15px;
 }
 
 .papers li {
@@ -504,8 +611,9 @@ footer {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .aside {
-    grid-column: 1;
+  .topics {
+    gap: 40px 24px;
+    margin-top: 8px;
   }
 }
 
@@ -587,16 +695,35 @@ footer {
     padding-block: 56px;
   }
 
-  .topic {
+  .topics,
+  .people {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .topic + .topic {
-    margin-top: 40px;
+  .topics {
+    gap: 48px;
   }
 
   .topic h3 {
-    font-size: 26px;
+    margin-top: 18px;
+    font-size: 24px;
+  }
+
+  .people {
+    gap: 32px;
+    margin-top: 36px;
+  }
+
+  .person {
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+
+  #join .actions {
+    flex-wrap: wrap;
+    gap: 14px 24px;
+    margin-top: 36px;
   }
 
   .statement {

@@ -56,12 +56,18 @@
               "@type": "CollegeOrUniversity",
               "name": "西安交通大学人工智能学院"
             },
+            "member": [
+              { "@type": "Person", "name": "孙宏滨", "jobTitle": "教授", "url": "https://gr.xjtu.edu.cn/hsun/" },
+              { "@type": "Person", "name": "陈炜煌", "jobTitle": "助理教授", "url": "https://gr.xjtu.edu.cn/chenweihuang/zh_CN/index/525779/list/index.htm" }
+            ],
             "knowsAbout": ["具身智能", "双臂操作", "视觉语言导航", "移动导航", "视觉语言动作模型", "世界动作模型", "自动驾驶", "模型轻量化", "智能芯片"]
           }
         ]
       }
     </script>
     <link rel="stylesheet" href="./styles.css" />
+    <script src="./robot.js" defer></script>
+    <script src="./scenes.js" defer></script>
     <script src="./field.js" defer></script>
     <script src="./visits.js" defer></script>
   </head>
@@ -107,43 +113,42 @@
       <div class="sheet">
         <section class="shell block" id="research">
           <h2>研究方向</h2>
+          <p class="statement">以具身智能算法为核心，同时研究自动驾驶、模型轻量化与智能芯片，降低算法在机器人本地运行的算力需求。</p>
           <div class="topics">
             <article class="topic" id="manipulation">
+              <canvas data-scene="arm" role="img" aria-label="示意动画：双臂机器人从一侧输送线取箱，转身放到另一侧"></canvas>
               <h3>双臂操作</h3>
-              <div>
-                <p>协调两条机械臂完成抓取、搬运与上下料，结合视觉和力反馈调整动作。</p>
-                <p class="work"><a href="https://arxiv.org/abs/2609.16684" target="_blank" rel="noreferrer">MEgoVista</a>从第一视角视频还原双手运动，为操作学习提供数据</p>
-              </div>
+              <p>协调两条机械臂完成抓取、搬运与上下料，结合视觉和力反馈调整动作。</p>
+              <p class="work"><a href="https://arxiv.org/abs/2609.16684" target="_blank" rel="noreferrer">MEgoVista</a>从第一视角视频还原双手运动，为操作学习提供数据</p>
             </article>
             <article class="topic" id="vln">
+              <canvas data-scene="vln" role="img" aria-label="示意动画：机器人根据指令判断目标所在区域，再前往寻找"></canvas>
               <h3>视觉语言导航</h3>
-              <div>
-                <p>让机器人根据语言指令推断目标可能出现的位置，在陌生环境中找到它。</p>
-                <p class="work"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/38929" target="_blank" rel="noreferrer">SCOPE</a>估计未知区域的探索潜力，再决定下一步去哪里</p>
-              </div>
+              <p>让机器人根据语言指令推断目标可能出现的位置，在陌生环境中找到它。</p>
+              <p class="work"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/38929" target="_blank" rel="noreferrer">SCOPE</a>估计未知区域的探索潜力，再决定下一步去哪里</p>
             </article>
             <article class="topic" id="navigation">
+              <canvas data-scene="nav" role="img" aria-label="示意动画：机器人用激光感知障碍，沿规划路线绕行"></canvas>
               <h3>移动导航</h3>
-              <div>
-                <p>在未知环境中建图、规划路线和避障，并让同一套模型架构适配地面机器人、无人机与车辆。</p>
-                <p class="work"><a href="https://arxiv.org/abs/2612.05977" target="_blank" rel="noreferrer">NaviX-WAM</a>让模型预测的画面与动作描述同一段运动</p>
-                <p class="work"><a href="https://arxiv.org/abs/2606.29222" target="_blank" rel="noreferrer">CORE Planner</a>记住走过的路，减少在未知环境中绕圈</p>
-              </div>
+              <p>在未知环境中建图、规划路线和避障，并让同一套模型架构适配地面机器人、无人机与车辆。</p>
+              <p class="work"><a href="https://arxiv.org/abs/2612.05977" target="_blank" rel="noreferrer">NaviX-WAM</a>让模型预测的画面与动作描述同一段运动</p>
+              <p class="work"><a href="https://arxiv.org/abs/2606.29222" target="_blank" rel="noreferrer">CORE Planner</a>记住走过的路，减少在未知环境中绕圈</p>
             </article>
           </div>
-          <p class="aside">团队同时研究自动驾驶、模型轻量化与智能芯片，降低算法在机器人本地运行的算力需求。</p>
         </section>
 
-        <section class="shell block" id="field-work">
-          <h2>产线验证</h2>
-          <div>
-            <p class="statement">2026 年 9 月，中粮可口可乐陕西厂与西安交通大学共建的工业具身机器人产线应用项目落地。团队孵化企业西智毅行的初代样机，已在灌装线上完成单机取样的初步验证。</p>
-            <dl class="figures">
-              <div><dt>单次连续工作</dt><dd>&gt;8 小时</dd></div>
-              <div><dt>累计取样</dt><dd>1,000+ 次</dd></div>
-              <div><dt>取样成功率</dt><dd>&gt;99%</dd></div>
-            </dl>
-            <p class="source">数据来自西智毅行团队现场记录。<a href="https://www.wisdomstride.net/industry.html" target="_blank" rel="noreferrer">查看产线案例</a><a href="https://www.wisdomstride.net/" target="_blank" rel="noreferrer">西智毅行官网</a></p>
+        <section class="band" id="field-work">
+          <div class="shell block">
+            <h2>产线验证</h2>
+            <div>
+              <p class="statement">2026 年 9 月，中粮可口可乐陕西厂与西安交通大学共建的工业具身机器人产线应用项目落地。团队孵化企业西智毅行的初代样机，已在灌装线上完成单机取样的初步验证。</p>
+              <dl class="figures">
+                <div><dt>单次连续工作</dt><dd>&gt;8 小时</dd></div>
+                <div><dt>累计取样</dt><dd>1,000+ 次</dd></div>
+                <div><dt>取样成功率</dt><dd>&gt;99%</dd></div>
+              </dl>
+              <p class="source">数据来自西智毅行团队现场记录。<a href="https://www.wisdomstride.net/industry.html" target="_blank" rel="noreferrer">查看产线案例</a><a href="https://www.wisdomstride.net/" target="_blank" rel="noreferrer">西智毅行官网</a></p>
+            </div>
           </div>
         </section>
 
@@ -188,8 +193,27 @@
           <h2>加入我们</h2>
           <div>
             <p class="statement">长期招收实习生，方向包括双臂操作、视觉语言导航、移动导航、模型轻量化与智能芯片。你会参与真实的科研课题，有机会发表论文、参与开源项目和样机研发。</p>
-            <p class="actions"><a class="button" href="mailto:chenwh@xjtu.edu.cn?subject=实习申请%20-%20姓名%20-%20研究方向">发送申请邮件</a></p>
-            <p class="source">联系人：陈老师，chenwh@xjtu.edu.cn。请附个人简历，并写明可实习时间和感兴趣的方向。</p>
+            <div class="people">
+              <article class="person">
+                <img src="./people/sun-hongbin.jpg" width="320" height="400" alt="孙宏滨教授在讲台前发言" loading="lazy" />
+                <div>
+                  <h3>孙宏滨</h3>
+                  <p class="role">教授，团队负责人</p>
+                  <p>人工智能学院执行院长，人机混合增强智能全国重点实验室副主任。</p>
+                  <p class="links"><a href="https://gr.xjtu.edu.cn/hsun/" target="_blank" rel="noreferrer">个人主页</a></p>
+                </div>
+              </article>
+              <article class="person">
+                <img src="./people/chen-weihuang.jpg" width="320" height="400" alt="陈炜煌在学术会议海报前" loading="lazy" />
+                <div>
+                  <h3>陈炜煌</h3>
+                  <p class="role">助理教授，招生联系人</p>
+                  <p>研究机器人自主导航、机器人精细操作和高阶自动驾驶。</p>
+                  <p class="links"><a href="https://gr.xjtu.edu.cn/chenweihuang/zh_CN/index/525779/list/index.htm" target="_blank" rel="noreferrer">个人主页</a><a href="mailto:chenwh@xjtu.edu.cn">chenwh@xjtu.edu.cn</a></p>
+                </div>
+              </article>
+            </div>
+            <p class="actions"><a class="button" href="mailto:chenwh@xjtu.edu.cn?subject=实习申请%20-%20姓名%20-%20研究方向">发送申请邮件</a><span>请附个人简历，并写明可实习时间和感兴趣的方向。</span></p>
           </div>
         </section>
 

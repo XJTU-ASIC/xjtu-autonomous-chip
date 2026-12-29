@@ -6,7 +6,7 @@
 (() => {
   const canvas = document.getElementById("field");
   const stage = document.querySelector(".hero-stage");
-  if (!canvas || !stage || !canvas.getContext) return;
+  if (!canvas || !stage || !canvas.getContext || !window.RobotArt) return;
 
   const ctx = canvas.getContext("2d");
   const mapCanvas = document.createElement("canvas");
@@ -18,23 +18,15 @@
 
   const INK = [19, 32, 43];
   const FREE = [248, 250, 251];
-  const PATH = "#1746d1";
-  const OBJECT = "#e8511f";
-  const INK_CSS = "#13202b";
+  const { PATH, OBJECT, ease, mix } = RobotArt;
 
   // 长度单位均为“格”
   const BODY = 3.6;
   const DOOR = 11;
   const SPEED = 9;
   const DOCK = 4.6;
-  const REACH = 6.2;
-  const LINK = 2.7;
+  const { REACH, REST: HAND_REST, CARRY: HAND_CARRY, OPEN: HAND_OPEN, GRASP: HAND_GRASP } = RobotArt.hands;
   const MEMORY = 80;
-
-  const HAND_REST = { x: 3.1, y: 1.5 };
-  const HAND_CARRY = { x: 4.2, y: 1.6 };
-  const HAND_OPEN = { x: 5.9, y: 2.4 };
-  const HAND_GRASP = { x: REACH, y: 1.6 };
 
   const ORDER = [["B", "A"], ["C", "D"], ["A", "C"], ["D", "B"]];
 
@@ -45,8 +37,6 @@
 
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
-  const ease = (k) => (k < 0 ? 0 : k > 1 ? 1 : k * k * (3 - 2 * k));
-  const mix = (a, b, k) => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k });
 
   /* ---------- 平面图 ---------- */
 
@@ -476,77 +466,6 @@
   const X = (x) => ox + x * cell;
   const Y = (y) => oy + y * cell;
 
-  function drawBox(box) {
-    ctx.save();
-    ctx.translate(X(box.pos.x), Y(box.pos.y));
-    ctx.rotate(box.angle);
-    const s = 1.5 * cell;
-    ctx.fillStyle = OBJECT;
-    ctx.fillRect(-s, -s, s * 2, s * 2);
-    ctx.strokeStyle = "rgba(255,255,255,.75)";
-    ctx.lineWidth = Math.max(1, cell * 0.16);
-    ctx.beginPath();
-    ctx.moveTo(0, -s);
-    ctx.lineTo(0, s);
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  function drawArm(side) {
-    const shoulder = { x: 1, y: side * 2 };
-    const hand = { x: robot.hand.x, y: side * robot.hand.y };
-    const dx = hand.x - shoulder.x;
-    const dy = hand.y - shoulder.y;
-    const d = clamp(Math.hypot(dx, dy), 0.4, LINK * 2 - 0.01);
-    const a = Math.atan2(dy, dx) + side * Math.acos(d / (2 * LINK));
-    const elbow = { x: shoulder.x + Math.cos(a) * LINK, y: shoulder.y + Math.sin(a) * LINK };
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    for (const [color, width] of [["#fff", 1.5], [PATH, 0.95]]) {
-      ctx.strokeStyle = color;
-      ctx.lineWidth = width * cell;
-      ctx.beginPath();
-      ctx.moveTo(shoulder.x * cell, shoulder.y * cell);
-      ctx.lineTo(elbow.x * cell, elbow.y * cell);
-      ctx.lineTo(hand.x * cell, hand.y * cell);
-      ctx.stroke();
-    }
-    ctx.fillStyle = "#fff";
-    for (const p of [shoulder, elbow]) {
-      ctx.beginPath();
-      ctx.arc(p.x * cell, p.y * cell, cell * 0.26, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.fillStyle = INK_CSS;
-    ctx.fillRect((hand.x - 0.8) * cell, (hand.y - 0.28) * cell, cell * 1.6, cell * 0.56);
-  }
-
-  function drawRobot() {
-    ctx.save();
-    ctx.translate(X(robot.x), Y(robot.y));
-    ctx.rotate(robot.heading);
-    ctx.fillStyle = INK_CSS;
-    for (const x of [-2, 1.1]) {
-      for (const y of [-2.75, 2.05]) ctx.fillRect(x * cell, y * cell, cell * 1.3, cell * 0.7);
-    }
-    ctx.beginPath();
-    ctx.roundRect(-2.7 * cell, -2.3 * cell, 5.4 * cell, 4.6 * cell, cell * 0.9);
-    ctx.fillStyle = "#fff";
-    ctx.fill();
-    ctx.strokeStyle = INK_CSS;
-    ctx.lineWidth = Math.max(1.5, cell * 0.24);
-    ctx.stroke();
-    drawArm(-1);
-    drawArm(1);
-    ctx.fillStyle = INK_CSS;
-    ctx.beginPath();
-    ctx.arc(0.1 * cell, 0, cell * 1.15, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#fff";
-    ctx.fillRect(0.55 * cell, -0.55 * cell, cell * 0.4, cell * 1.1);
-    ctx.restore();
-  }
-
   function draw() {
     ctx.clearRect(0, 0, W, H);
     mapCtx.putImageData(image, 0, 0);
@@ -593,8 +512,8 @@
       ctx.stroke();
     }
 
-    boxes.forEach(drawBox);
-    drawRobot();
+    for (const box of boxes) RobotArt.box(ctx, cell, X(box.pos.x), Y(box.pos.y), box.angle);
+    RobotArt.robot(ctx, cell, X(robot.x), Y(robot.y), robot.heading, robot.hand);
   }
 
   /* ---------- 运行 ---------- */
@@ -604,16 +523,17 @@
   let frame = 0;
 
   function warmUp() {
-    // 先在后台推进几秒，首屏就能看到已探索的地图
-    for (let i = 0; i < 150; i++) step(1 / 30);
+    // 先在后台完成第一趟搬运，首屏就能看到大半张已探索的地图
+    for (let i = 0; i < 2400 && !(taskIndex === 1 && phase === "seek"); i++) step(1 / 30);
+    for (let i = 0; i < 45; i++) step(1 / 30);
     if (!running) {
-      for (let i = 0; i < 1500 && phase !== "lift"; i++) step(1 / 30);
+      for (let i = 0; i < 1500 && phase !== "carry"; i++) step(1 / 30);
     }
     draw();
   }
 
   function tick(now) {
-    const dt = Math.min((now - last) / 1000, 0.05);
+    const dt = Math.min(Math.max(0, now - last) / 1000, 0.05);
     last = now;
     step(dt);
     draw();
@@ -624,6 +544,7 @@
     running = on;
     cancelAnimationFrame(frame);
     if (toggle) toggle.textContent = on ? "暂停动画" : "播放动画";
+    document.dispatchEvent(new CustomEvent("motionchange", { detail: on }));
     if (on) {
       last = performance.now();
       frame = requestAnimationFrame(tick);
